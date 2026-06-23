@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suba Cubun — Aprende Mhuysqa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────
+   TOKENS
+───────────────────────────────────── */
+:root {
+  --sky0:   #0B1F4A;
+  --sky1:   #1A3B6B;
+  --sky2:   #2E6BA8;
+  --sky3:   #5B9FD4;
+  --sky4:   #90C8E8;
+  --dawn:   #B8DEAE;
+  --grass0: #1B4C1B;
+  --grass1: #2A7A2A;
+  --grass2: #48A848;
+  --grass3: #84CC84;
+  --gold:   #D4920A;
+  --gold2:  #F0C030;
+  --cloud:  #F8F6F0;
+  --white:  #FFFFFF;
+  --ink:    #1A2E1A;
+  --muted:  #5A6A5A;
+  --blue-w: #2563EB;
+  --pink-w: #DB2777;
+  --grn-w:  #16A34A;
+  --prp-w:  #7C3AED;
+  --r: 18px;
+  --rL: 24px;
+  --sh: 0 4px 24px rgba(0,0,0,.10);
+  --shL: 0 8px 40px rgba(0,0,0,.16);
+}
+
+/* ─────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 400;
+  background: var(--sky0);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ─────────────────────────────────────
+   PARALLAX WORLD — fondo continuo
+───────────────────────────────────── */
+#world {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#world canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ─────────────────────────────────────
+   SCROLL CONTAINER
+───────────────────────────────────── */
+#scroll {
+  position: relative; z-index: 1;
+}
+
+/* ─────────────────────────────────────
+   NAV — sticky pill
+───────────────────────────────────── */
+#nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; height: 60px;
+  background: rgba(11,31,74,.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(212,146,10,.25);
+  transition: background .3s;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 900; font-size: 1rem; color: var(--gold2);
+  letter-spacing: .04em;
+}
+.nav-brand .spiral { font-size: 1.3rem; }
+.nav-links {
+  display: flex; gap: 2px;
+}
+.nav-links a {
+  padding: 6px 14px; border-radius: 20px;
+  font-size: .75rem; font-weight: 700;
+  color: rgba(255,255,255,.6);
+  letter-spacing: .08em; text-transform: uppercase;
+  transition: all .2s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold2);
+  background: rgba(212,146,10,.18);
+}
+.nav-progress {
+  font-size: .72rem; font-weight: 700;
+  color: var(--gold); letter-spacing: .06em;
+  min-width: 80px; text-align: right;
+}
+
+/* ─────────────────────────────────────
+   SECTIONS — pantalla completa, aire
+───────────────────────────────────── */
+.section {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 100px 24px 80px;
+}
+.section-inner {
+  max-width: 860px; margin: 0 auto; width: 100%;
+}
+
+/* ─────────────────────────────────────
+   EYEBROW / LABEL
+───────────────────────────────────── */
+.label {
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--grass3); margin-bottom: 12px;
+  display: block;
+}
+.label-gold { color: var(--gold2); }
+
+/* ─────────────────────────────────────
+   HERO
+───────────────────────────────────── */
+#hero {
+  text-align: center;
+  min-height: 100vh;
+  justify-content: flex-end;
+  padding-bottom: 80px;
+}
+.hero-inner {
+  max-width: 680px; margin: 0 auto;
+}
+.hero-sup {
+  font-size: .72rem; font-weight: 700; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--gold2);
+  margin-bottom: 20px; opacity: .85;
+}
+.hero-h1 {
+  font-family: 'Nunito', sans-serif; font-weight: 900;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.08; color: var(--white);
+  margin-bottom: 10px;
+  text-shadow: 0 2px 32px rgba(0,0,0,.5);
+}
+.hero-h1 .hl { color: var(--gold2); }
+.hero-sub {
+  font-size: 1rem; line-height: 1.75;
+  color: rgba(255,255,255,.78);
+  margin-bottom: 44px; max-width: 480px; margin-left: auto; margin-right: auto;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--grass1); color: var(--white);
+  border: none; border-radius: 50px;
+  padding: 15px 36px; font-size: .95rem; font-weight: 700;
+  box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  transition: all .25s; letter-spacing: .02em;
+}
+.hero-cta:hover {
+  background: var(--grass0); transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0,0,0,.3);
+}
+.hero-scroll {
+  position: absolute; bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.35); animation: bob 2.5s ease-in-out infinite;
+}
+@keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+
+/* ─────────────────────────────────────
+   CARDS — base glass
+───────────────────────────────────── */
+.card {
+  background: rgba(255,255,255,.95);
+  border-radius: var(--rL);
+  box-shadow: var(--shL);
+}
+.card-pad { padding: 32px 36px; }
+.card-pad-sm { padding: 22px 26px; }
+
+/* ─────────────────────────────────────
+   TRES MUNDOS
+───────────────────────────────────── */
+#mundos .section-inner { padding-top: 20px; }
+.mundos-title {
+  font-family: 'Lora', serif; font-size: clamp(1.4rem, 4vw, 2.2rem);
+  font-weight: 600; color: var(--white);
+  margin-bottom: 32px; line-height: 1.2;
+}
+.mundos-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 18px; margin-bottom: 56px;
+}
+.mundo {
+  border-radius: var(--rL); padding: 32px 24px;
+  text-align: center;
+  transition: transform .3s, box-shadow .3s;
+}
+.mundo:hover { transform: translateY(-6px); box-shadow: var(--shL); }
+.mundo.chie  { background: linear-gradient(150deg,#0e2a52,#1e4a8a); border: 1px solid rgba(90,158,210,.3); }
+.mundo.muysca{ background: linear-gradient(150deg,#0d2e0d,#1b5c1b); border: 1px solid rgba(72,168,72,.3); }
+.mundo.bachue{ background: linear-gradient(150deg,#0d1e4a,#162e7a); border: 1px solid rgba(90,120,220,.3); }
+.mundo-icon  { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+.mundo-name  { font-weight: 900; font-size: 1.5rem; color: var(--gold2); display: block; margin-bottom: 4px; }
+.mundo-sub   { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.45); display: block; margin-bottom: 10px; }
+.mundo-desc  { font-size: .84rem; line-height: 1.6; color: rgba(255,255,255,.75); }
+
+/* slider saludos */
+.slider-heading {
+  font-family: 'Lora', serif; font-size: 1.3rem;
+  color: var(--white); margin-bottom: 18px;
+  font-style: italic;
+}
+.slider-box { position: relative; }
+.slider-track { overflow: hidden; border-radius: var(--rL); }
+.slider-inner {
+  display: flex; transition: transform .38s cubic-bezier(.4,0,.2,1);
+}
+.slide { min-width: 100%; }
+.slide-body {
+  background: var(--white); padding: 36px 40px;
+  border-radius: var(--rL);
+}
+.slide-counter {
+  font-size: .68rem; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--grn-w); margin-bottom: 14px;
+}
+.slide-word {
+  font-family: 'Nunito', sans-serif; font-weight: 900;
+  font-size: 2rem; color: var(--ink); margin-bottom: 6px;
+}
+.slide-word .gold { color: var(--gold); }
+.slide-word .pink { color: var(--pink-w); }
+.slide-trad { font-size: 1.05rem; font-weight: 700; color: var(--grn-w); margin-bottom: 10px; }
+.slide-ctx { font-size: .88rem; line-height: 1.7; color: var(--muted); }
+.slider-controls {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 16px;
+}
+.sl-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: none; background: var(--grass1); color: var(--white);
+  font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,.2); transition: all .2s;
+}
+.sl-btn:hover { background: var(--grass0); transform: scale(1.08); }
+.sl-dots { display: flex; gap: 8px; }
+.sl-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,.25); transition: all .3s; cursor: pointer;
+}
+.sl-dot.on { background: var(--gold2); transform: scale(1.3); }
+
+/* ─────────────────────────────────────
+   LENGUA — pronunciación + pronombres
+───────────────────────────────────── */
+#lengua { background: transparent; }
+.len-heading {
+  font-family: 'Lora', serif; font-size: clamp(1.4rem,4vw,2.2rem);
+  font-weight: 600; color: var(--white); margin-bottom: 8px;
+}
+.len-sub {
+  font-size: .9rem; color: rgba(255,255,255,.65);
+  margin-bottom: 36px; max-width: 500px; line-height: 1.7;
+}
+
+/* legend chips */
+.legend {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px;
+}
+.chip {
+  padding: 4px 12px; border-radius: 20px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+}
+.chip-b { background:#EFF6FF; color:var(--blue-w); }
+.chip-p { background:#FDF2F8; color:var(--pink-w); }
+.chip-g { background:#F0FDF4; color:var(--grn-w); }
+.chip-v { background:#FAF5FF; color:var(--prp-w); }
+
+/* tymanso card */
+.tymanso-card { margin-bottom: 20px; }
+.tymanso-label {
+  font-size: .7rem; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--grn-w); margin-bottom: 16px;
+}
+.tymanso-row {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 12px 0; border-bottom: 1px solid #F0F4F0;
+}
+.tymanso-row:last-child { border-bottom: none; }
+.tr-mh {
+  font-weight: 900; font-size: 1.15rem; min-width: 240px; flex-shrink: 0;
+}
+.tr-esp { font-size: .88rem; color: var(--muted); }
+
+/* pronombres */
+.pro-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  margin-bottom: 28px;
+}
+.pro-card {
+  background: var(--white); border-radius: var(--r);
+  padding: 20px 16px; text-align: center;
+  box-shadow: var(--sh);
+  border-top: 4px solid var(--blue-w);
+  transition: transform .2s, box-shadow .2s;
+}
+.pro-card:hover { transform: translateY(-3px); box-shadow: var(--shL); }
+.pc-mh { font-weight: 900; font-size: 1.7rem; color: var(--blue-w); display: block; }
+.pc-pref {
+  font-size: .64rem; letter-spacing: .1em; text-transform: uppercase;
+  color: #AAA; display: block; margin: 4px 0;
+}
+.pc-esp { font-size: .88rem; color: var(--ink); font-weight: 600; }
+
+/* tabla gue */
+.tabla-gue {
+  background: var(--white); border-radius: var(--rL);
+  overflow: hidden; box-shadow: var(--sh); margin-bottom: 20px;
+}
+.tg-head {
+  background: var(--grass1); color: var(--white);
+  display: grid; grid-template-columns: 1.2fr 2fr 1.5fr;
+  padding: 13px 24px;
+  font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+}
+.tg-row {
+  display: grid; grid-template-columns: 1.2fr 2fr 1.5fr;
+  padding: 14px 24px; border-top: 1px solid #EEF4EE;
+  transition: background .15s;
+}
+.tg-row:hover { background: #F4FBF4; }
+.tg-pro { font-size: .88rem; color: var(--muted); font-weight: 600; }
+.tg-forma { font-weight: 900; font-size: 1rem; color: var(--pink-w); }
+.tg-esp { font-size: .86rem; color: var(--ink); }
+
+/* presentación builder */
+.pb-wrap {
+  background: var(--white); border-radius: var(--rL);
+  padding: 30px 34px; box-shadow: var(--sh); margin-bottom: 20px;
+}
+.pb-label {
+  font-size: .7rem; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--grn-w); margin-bottom: 16px;
+}
+.pb-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.pb-token {
+  background: #F0FDF4; border: 2px solid var(--grn-w);
+  border-radius: 10px; padding: 9px 18px;
+  font-weight: 900; font-size: 1.1rem; color: var(--grass1);
+}
+.pb-inp {
+  background: #EFF6FF; border: 2px solid var(--blue-w);
+  border-radius: 10px; padding: 9px 16px;
+  font-weight: 900; font-size: 1.1rem; color: var(--blue-w);
+  min-width: 150px; outline: none; font-family: inherit;
+}
+.pb-inp::placeholder { color: rgba(37,99,235,.4); }
+.pb-result {
+  font-weight: 900; font-size: 1.6rem; color: var(--grass1);
+  margin-bottom: 4px; min-height: 2rem;
+}
+.pb-trad { font-size: .88rem; color: var(--muted); }
+
+/* ─────────────────────────────────────
+   QUIZ
+───────────────────────────────────── */
+#quiz-section { min-height: auto; padding: 60px 24px; }
+.quiz-card { max-width: 680px; margin: 0 auto; }
+.quiz-wrap {
+  background: var(--white); border-radius: var(--rL);
+  padding: 36px; box-shadow: var(--shL);
+}
+.q-progress {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.q-dots { display: flex; gap: 7px; }
+.q-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #E0E8E0; transition: all .3s;
+}
+.q-dot.ok  { background: var(--grn-w); }
+.q-dot.bad { background: #EF4444; }
+.q-dot.now { background: var(--grass1); transform: scale(1.5); }
+.q-num { font-size: .75rem; font-weight: 700; color: var(--muted); }
+.q-word {
+  font-weight: 900; font-size: 2.2rem;
+  color: var(--grass1); text-align: center; margin-bottom: 6px;
+}
+.q-hint {
+  font-size: .82rem; color: var(--muted);
+  text-align: center; margin-bottom: 26px;
+}
+.q-opts {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 11px; margin-bottom: 16px;
+}
+.q-opt {
+  background: #F4FAF4; border: 2px solid #C8E8C8;
+  border-radius: 12px; padding: 15px 12px;
+  font-size: .92rem; font-weight: 700; color: var(--ink);
+  text-align: center; transition: all .18s;
+}
+.q-opt:hover:not(:disabled) {
+  background: #E0F4E0; border-color: var(--grass1);
+  transform: translateY(-2px);
+}
+.q-opt.ok  { background: #D1FAE5; border-color: #059669; color: #065F46; }
+.q-opt.bad { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+.q-opt:disabled { cursor: default; transform: none; }
+.q-fb {
+  text-align: center; font-weight: 700; font-size: .95rem;
+  min-height: 22px; margin-bottom: 14px;
+}
+.q-nav { text-align: center; }
+.q-next {
+  display: none; background: var(--grass1); color: var(--white);
+  border: none; border-radius: 30px; padding: 12px 32px;
+  font-size: .9rem; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15); transition: all .2s;
+}
+.q-next.on { display: inline-block; }
+.q-next:hover { background: var(--grass0); transform: translateY(-2px); }
+
+/* ─────────────────────────────────────
+   LECCIONES
+───────────────────────────────────── */
+#lecciones { padding-top: 80px; }
+.lec-heading {
+  font-family: 'Lora', serif; font-size: clamp(1.4rem,4vw,2.2rem);
+  font-weight: 600; color: var(--white); margin-bottom: 28px;
+}
+.lec-tabs-row {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 14px; margin-bottom: 32px;
+}
+.lec-tab {
+  background: rgba(255,255,255,.12);
+  border: 2px solid rgba(255,255,255,.15);
+  border-radius: var(--rL); padding: 22px 20px;
+  text-align: left; transition: all .22s;
+  color: var(--white);
+}
+.lec-tab:hover {
+  background: rgba(255,255,255,.2);
+  border-color: rgba(255,255,255,.35);
+  transform: translateY(-3px);
+}
+.lec-tab.on {
+  background: var(--white); border-color: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shL);
+  transform: translateY(-3px);
+}
+.lt-ico { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+.lt-name {
+  font-weight: 900; font-size: .92rem; display: block;
+  margin-bottom: 3px;
+}
+.lt-sub { font-size: .72rem; opacity: .65; }
+.lec-tab.on .lt-name { color: var(--grass1); }
+
+/* lec panel */
+.lec-panel { display: none; }
+.lec-panel.on { display: block; }
+
+/* vocab grid */
+.vocab-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 12px; margin-bottom: 28px;
+}
+.vc {
+  background: var(--white); border-radius: var(--r);
+  padding: 18px 14px; text-align: center;
+  cursor: pointer; box-shadow: var(--sh);
+  border-top: 3px solid var(--grass1);
+  transition: transform .2s, box-shadow .2s;
+  min-height: 80px; display: flex; align-items: center; justify-content: center;
+}
+.vc:hover { transform: translateY(-3px); box-shadow: var(--shL); }
+.vc-front { display: flex; flex-direction: column; align-items: center; }
+.vc-back  { display: none; flex-direction: column; align-items: center; }
+.vc.flip .vc-front { display: none; }
+.vc.flip .vc-back  { display: flex; }
+.vc-mh { font-weight: 900; font-size: 1.1rem; color: var(--grass1); margin-bottom: 2px; }
+.vc-fon { font-size: .68rem; color: var(--muted); font-style: italic; }
+.vc-es { font-size: .88rem; color: var(--ink); font-weight: 600; line-height: 1.4; }
+.vc-hint { font-size: .6rem; color: #BCC; margin-top: 4px; }
+
+/* gram box */
+.gram-box {
+  background: var(--white); border-radius: var(--r);
+  padding: 24px 28px; box-shadow: var(--sh); margin-bottom: 16px;
+}
+.gram-label {
+  font-size: .68rem; font-weight: 700; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--grn-w); margin-bottom: 12px;
+}
+.gram-rule { font-size: .9rem; line-height: 1.75; color: var(--ink); }
+.gram-rule strong { color: var(--grass1); }
+.gram-ex {
+  background: #F4FBF4; border-left: 4px solid var(--grass2);
+  border-radius: 0 8px 8px 0; padding: 10px 16px; margin-top: 10px;
+}
+.gram-ex-mh { font-weight: 900; font-size: 1rem; color: var(--grass1); }
+.gram-ex-es { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+
+/* constructor */
+.cons-wrap {
+  background: var(--white); border-radius: var(--r);
+  padding: 26px; box-shadow: var(--sh); margin-bottom: 24px;
+}
+.cons-meta { font-size: .82rem; color: var(--muted); margin-bottom: 12px; font-style: italic; }
+.cons-area {
+  background: #F4FAF4; border: 2px dashed #A8D8A8;
+  border-radius: 10px; padding: 16px;
+  min-height: 56px; display: flex; flex-wrap: wrap;
+  gap: 8px; align-items: center; margin-bottom: 12px;
+}
+.cons-ph { color: #BDC; font-style: italic; font-size: .88rem; }
+.cons-token {
+  background: #D1FAE5; border: 2px solid #059669;
+  border-radius: 8px; padding: 6px 14px;
+  font-weight: 900; font-size: 1rem; color: #065F46;
+  cursor: pointer; transition: background .15s;
+}
+.cons-token:hover { background: #A7F3D0; }
+.pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.pool-token {
+  background: #F0F9F0; border: 2px solid #A8D8A8;
+  border-radius: 8px; padding: 7px 14px;
+  font-size: .88rem; font-weight: 700; color: var(--ink);
+  cursor: pointer; transition: all .18s;
+}
+.pool-token:hover { background: #D4F0D4; border-color: var(--grass1); }
+.pool-token.used { opacity: .22; cursor: default; pointer-events: none; }
+.cons-res { text-align: center; font-size: .92rem; font-weight: 700; min-height: 22px; margin-bottom: 10px; }
+.cons-btns { display: flex; gap: 10px; justify-content: center; }
+.btn-check {
+  background: var(--grass1); border: none; border-radius: 24px;
+  padding: 10px 26px; color: var(--white); font-weight: 700;
+  font-size: .88rem; font-family: inherit; transition: all .2s;
+}
+.btn-check:hover { background: var(--grass0); }
+.btn-clear {
+  background: none; border: 2px solid #CCC; border-radius: 24px;
+  padding: 10px 22px; color: var(--muted); font-weight: 700;
+  font-size: .88rem; font-family: inherit; transition: all .2s;
+}
+.btn-clear:hover { border-color: #999; color: var(--ink); }
+
+/* lec link */
+.lec-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--grass1); color: var(--white);
+  border-radius: 30px; padding: 11px 26px;
+  font-weight: 700; font-size: .88rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,.18);
+  transition: all .22s; margin-top: 12px;
+}
+.lec-link:hover { background: var(--grass0); transform: translateY(-2px); }
+
+/* ─────────────────────────────────────
+   HISTORIETA
+───────────────────────────────────── */
+#historieta { padding-top: 80px; }
+.hist-grid {
+  display: grid; grid-template-columns: 1.1fr .9fr;
+  gap: 28px; align-items: start;
+}
+.hist-img-wrap {
+  background: var(--white); border-radius: var(--rL);
+  padding: 16px; box-shadow: var(--shL);
+}
+.hist-img { border-radius: 12px; width: 100%; }
+.hist-img-note {
+  font-size: .72rem; color: var(--muted);
+  text-align: center; margin-top: 10px; line-height: 1.5;
+}
+.hist-glosario { }
+.hist-gl-title {
+  font-family: 'Lora', serif; font-size: 1.2rem;
+  color: var(--white); margin-bottom: 16px;
+}
+.gl-item {
+  background: rgba(255,255,255,.12);
+  border-radius: 12px; padding: 13px 16px;
+  margin-bottom: 8px; transition: background .2s;
+}
+.gl-item:hover { background: rgba(255,255,255,.2); }
+.gl-mh { font-weight: 900; font-size: .9rem; color: var(--gold2); display: block; margin-bottom: 2px; }
+.gl-es { font-size: .82rem; color: rgba(255,255,255,.75); }
+
+/* ─────────────────────────────────────
+   CARTOGRAFÍA
+───────────────────────────────────── */
+#cartografia { padding-top: 80px; }
+.mapa-outer {
+  background: rgba(255,255,255,.1);
+  border-radius: var(--rL); overflow: hidden;
+  box-shadow: var(--shL); border: 1px solid rgba(255,255,255,.15);
+}
+.mapa-header {
+  background: rgba(0,0,0,.25); padding: 22px 28px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.mapa-ttl {
+  font-weight: 900; font-size: 1.1rem; color: var(--white);
+  letter-spacing: .04em;
+}
+.mapa-ttl span { color: var(--gold2); }
+.mapa-svg-box { position: relative; padding: 0; }
+.mapa-svg-box svg { display: block; width: 100%; }
+.mapa-places {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 10px; padding: 20px;
+}
+.place-btn {
+  background: rgba(255,255,255,.88); border: 2px solid transparent;
+  border-radius: 12px; padding: 13px 12px;
+  text-align: left; transition: all .2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+.place-btn:hover { background: var(--white); transform: translateY(-2px); box-shadow: var(--sh); }
+.place-btn.on { background: var(--white); border-color: var(--grass1); }
+.pb-name { font-weight: 900; font-size: .82rem; color: var(--grass1); display: block; margin-bottom: 2px; }
+.pb-type { font-size: .68rem; color: var(--muted); }
+.mapa-detail {
+  display: none; margin: 0 20px 20px;
+  background: var(--white); border-radius: 14px;
+  padding: 20px 24px; box-shadow: var(--sh);
+}
+.mapa-detail.on { display: block; }
+.md-title { font-weight: 900; font-size: 1rem; color: var(--grass1); margin-bottom: 6px; }
+.md-desc { font-size: .88rem; line-height: 1.65; color: var(--ink); }
+.md-word { font-weight: 900; font-size: 1.3rem; color: var(--pink-w); margin-top: 10px; }
+
+/* ─────────────────────────────────────
+   RECURSOS
+───────────────────────────────────── */
+#recursos { padding-top: 80px; min-height: auto; }
+.rec-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.rec-card {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--rL); padding: 24px 26px;
+  transition: all .22s; display: block;
+}
+.rec-card:hover {
+  background: rgba(255,255,255,.18);
+  transform: translateY(-4px);
+  box-shadow: var(--shL);
+}
+.rc-tag {
+  font-size: .65rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--grass3); display: block; margin-bottom: 8px;
+}
+.rc-name { font-weight: 900; font-size: .95rem; color: var(--white); display: block; margin-bottom: 6px; }
+.rc-desc { font-size: .8rem; color: rgba(255,255,255,.6); line-height: 1.55; }
+
+/* ─────────────────────────────────────
+   FOOTER
+───────────────────────────────────── */
+footer {
+  background: rgba(0,0,0,.35);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 44px 24px; text-align: center;
+}
+.footer-main { font-weight: 900; font-size: 1.1rem; color: var(--gold2); margin-bottom: 10px; }
+.footer-body { font-size: .82rem; color: rgba(255,255,255,.5); line-height: 1.8; max-width: 560px; margin: 0 auto; }
+.footer-body a { color: var(--grass3); }
+.footer-body a:hover { text-decoration: underline; }
+
+/* ─────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────── */
+@media (max-width: 640px) {
+  #nav { padding: 0 16px; }
+  .nav-links a { font-size: .65rem; padding: 5px 9px; }
+  .nav-progress { display: none; }
+  .section { padding: 80px 16px 60px; }
+  .mundos-grid { grid-template-columns: 1fr; gap: 12px; }
+  .pro-grid { grid-template-columns: repeat(2,1fr); }
+  .q-opts { grid-template-columns: 1fr; }
+  .vocab-grid { grid-template-columns: repeat(2,1fr); }
+  .lec-tabs-row { grid-template-columns: 1fr; }
+  .hist-grid { grid-template-columns: 1fr; }
+  .mapa-places { grid-template-columns: repeat(2,1fr); }
+  .rec-grid { grid-template-columns: 1fr; }
+  .tg-head, .tg-row { grid-template-columns: 1fr 1.4fr 1fr; font-size: .8rem; padding: 11px 14px; }
+  .card-pad { padding: 22px 20px; }
+  .slide-body { padding: 26px 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ░░ MUNDO PARALLAX ░░ -->
+<div id="world"><canvas id="c"></canvas></div>
+
+<!-- ░░ SCROLL WRAP ░░ -->
+<div id="scroll">
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">
+    <span class="spiral">🌀</span>
+    SUBA CUBUN
+  </div>
+  <div class="nav-links">
+    <a href="#mundos">Mundos</a>
+    <a href="#lengua">Lengua</a>
+    <a href="#lecciones">Lecciones</a>
+    <a href="#historieta">Historieta</a>
+    <a href="#recursos">Fuentes</a>
+  </div>
+  <div class="nav-progress" id="nprog">0 palabras</div>
+</nav>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     HERO
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="section" id="hero" style="position:relative">
+  <div class="hero-inner">
+    <p class="hero-sup">Cabildo Indígena Muisca de Suba · UNAL 2025</p>
+    <h1 class="hero-h1">
+      LECCIÓN 1<br>
+      <span class="hl">IAHACO QUYCA<br>AZONUCA YN<br>CHICHIBYSUCA</span>
+    </h1>
+    <p class="hero-sub">Cosmogonía · La lengua viva del territorio de Bacatá</p>
+    <button class="hero-cta" onclick="go('mundos')">🌀 Comenzar el camino</button>
+  </div>
+  <span class="hero-scroll">↓ desplaza</span>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     MUNDOS
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="section" id="mundos">
+  <div class="section-inner">
+    <span class="label">Cosmogonía Muysca</span>
+    <h2 class="mundos-title">Los tres mundos que nos unen</h2>
+
+    <div class="mundos-grid">
+      <div class="mundo chie">
+        <span class="mundo-icon">☀️</span>
+        <span class="mundo-name">Chie</span>
+        <span class="mundo-sub">Mundo de arriba</span>
+        <span class="mundo-desc">El Sol, el cielo, los ancestros, el padre fuego. Origen del calor y el orden que organiza la vida.</span>
+      </div>
+      <div class="mundo muysca">
+        <span class="mundo-icon">🌿</span>
+        <span class="mundo-name">Muysca</span>
+        <span class="mundo-sub">Mundo del medio</span>
+        <span class="mundo-desc">La gente, el territorio, la comunidad. <em>Muysca</em> significa "persona" — nosotros somos este mundo.</span>
+      </div>
+      <div class="mundo bachue">
+        <span class="mundo-icon">💧</span>
+        <span class="mundo-name">Bachué</span>
+        <span class="mundo-sub">Mundo de abajo</span>
+        <span class="mundo-desc">Las lagunas, el agua, el origen. Bachué emergió de la laguna de Iguaque con un niño y nació la humanidad.</span>
+      </div>
+    </div>
+
+    <!-- SLIDER -->
+    <span class="label" style="margin-top:20px">Saludos al territorio</span>
+    <h3 class="slider-heading">Guaia — interacciones primarias</h3>
+    <div class="slider-box">
+      <div class="slider-track">
+        <div class="slider-inner" id="sl-inner">
+
+          <div class="slide"><div class="slide-body">
+            <div class="slide-counter">1 de 7</div>
+            <div class="slide-word"><span class="gold">¡Choc mihuquy!</span></div>
+            <div class="slide-trad">¡Bienvenido/a!</div>
+            <div class="slide-ctx">El saludo de apertura de la hipermedia Suba Cubun. La palabra de acogida al entrar en comunidad y al territorio.</div>
+          </div></div>
+
+          <div class="slide"><div class="slide-body">
+            <div class="slide-counter">2 de 7</div>
+            <div class="slide-word"><span class="pink">Guaia</span> <span class="gold">chie</span>!</div>
+            <div class="slide-trad">¡Saludo al Sol!</div>
+            <div class="slide-ctx">Ritual de apertura al mundo de arriba. Se dirige al padre Sol. <em>Chie</em> = Sol / mundo de arriba.</div>
+          </div></div>
+
+          <div class="slide"><div class="slide-body">
+            <div class="slide-counter">3 de 7</div>
+            <div class="slide-word"><span class="pink">Guaia</span> <span class="gold">ie</span>!</div>
+            <div class="slide-trad">¡Saludo a la laguna!</div>
+            <div class="slide-ctx">Saludo al mundo de abajo, a la madre agua. <em>Ie</em> = laguna / agua sagrada. Origen de la vida según Bachué.</div>
+          </div></div>
+
+          <div class="slide"><div class="slide-body">
+            <div class="slide-counter">4 de 7</div>
+            <div class="slide-word"><span class="pink">Guaia</span> <span class="gold">fubtá</span>!</div>
+            <div class="slide-trad">¡Saludo al cerro!</div>
+            <div class="slide-ctx">Los cerros son seres vivos tutelares. El Cerro de la Conejera custodia el territorio de Suba.</div>
+          </div></div>
+
+          <div class="slide"><div class="slide-body">
+            <div class="slide-counter">5 de 7</div>
+            <div class="slide-word"><span class="pink">Guaia</span> <span class="gold">muysca</span>!</div>
+            <div class="slide-trad">¡Saludo a las personas!</div>
+            <div class="slide-ctx">Saludo al mundo del medio, a la comunidad. <em>Muysca</em> = gente, persona, pueblo.</div>
+          </div></div>
+
+          <div class="slide"><div class="slide-body">
+            <div class="slide-counter">6 de 7</div>
+            <div class="slide-word"><span class="gold">Chuquy</span>!</div>
+            <div class="slide-trad">¡Gracias!</div>
+            <div class="slide-ctx">Expresión de gratitud. Cierra un intercambio o ritual con reconocimiento al territorio.</div>
+          </div></div>
+
+          <div class="slide"><div class="slide-body">
+            <div class="slide-counter">7 de 7</div>
+            <div class="slide-word"><span class="gold">Hata Chain</span></div>
+            <div class="slide-trad">Hasta luego / hasta pronto</div>
+            <div class="slide-ctx">Despedida. Aparece en la historieta de Chunsín cuando se despide de sus amigos del barrio.</div>
+          </div></div>
+
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="sl-btn" onclick="mv(-1)">←</button>
+        <div class="sl-dots" id="sl-dots"></div>
+        <button class="sl-btn" onclick="mv(1)">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     LENGUA
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="section" id="lengua">
+  <div class="section-inner">
+    <span class="label">Gramática esencial · Torres Sierra, UNAL 2025</span>
+    <h2 class="len-heading">La lengua viva</h2>
+    <p class="len-sub">
+      Colores = función gramatical.
+    </p>
+
+    <div class="legend">
+      <span class="chip chip-b">Pronombre</span>
+      <span class="chip chip-p">Verbo</span>
+      <span class="chip chip-g">Partícula</span>
+      <span class="chip chip-v">Nombre predicado</span>
+    </div>
+
+    <!-- TYMANSO: ¿Cómo estás? exacto de subacubun.com -->
+    <div class="card card-pad tymanso-card">
+      <div class="tymanso-label">¿Cómo estás? — subacubun.com/cosmogonia/tymanso</div>
+      <div class="tymanso-row">
+        <span class="tr-mh">
+          <span style="color:var(--blue-w)">Muaz</span>
+          <span style="color:var(--pink-w)"> choá</span>
+          <span style="color:var(--grn-w)"> mzone</span>
+        </span>
+        <span class="tr-esp">¿Y tú estás bien? <em>(singular)</em></span>
+      </div>
+      <div class="tymanso-row">
+        <span class="tr-mh">
+          <span style="color:var(--blue-w)">Miuaz</span>
+          <span style="color:var(--pink-w)"> choá</span>
+          <span style="color:var(--grn-w)"> mibizine</span>
+        </span>
+        <span class="tr-esp">¿Y ustedes están bien? <em>(plural)</em></span>
+      </div>
+      <div class="tymanso-row">
+        <span class="tr-mh">
+          <span style="color:var(--blue-w)">Hycha</span>
+          <span style="color:var(--pink-w)"> choá</span>
+          <span style="color:var(--grn-w)"> zone</span>
+        </span>
+        <span class="tr-esp">Yo estoy bien.</span>
+      </div>
+    </div>
+
+    <!-- PRONOMBRES -->
+    <span class="label" style="margin-top:32px">Pronombres independientes — Tabla 11, p.203</span>
+    <div class="pro-grid">
+      <div class="pro-card"><span class="pc-mh">Hycha</span><span class="pc-pref">prefijo cha-</span><span class="pc-esp">yo</span></div>
+      <div class="pro-card"><span class="pc-mh">Mue</span><span class="pc-pref">prefijo m-</span><span class="pc-esp">tú / usted</span></div>
+      <div class="pro-card"><span class="pc-mh">Aba</span><span class="pc-pref">prefijo a-</span><span class="pc-esp">él / ella</span></div>
+      <div class="pro-card"><span class="pc-mh">Zua</span><span class="pc-pref">prefijo chi-</span><span class="pc-esp">nosotros/as</span></div>
+      <div class="pro-card"><span class="pc-mh">Myhuza</span><span class="pc-pref">prefijo my-</span><span class="pc-esp">ustedes</span></div>
+      <div class="pro-card"><span class="pc-mh">Abyza</span><span class="pc-pref">prefijo aby-</span><span class="pc-esp">ellos/as</span></div>
+    </div>
+
+    <!-- TABLA GUE -->
+    <span class="label">El verbo gue — ser</span>
+    <div class="tabla-gue">
+      <div class="tg-head"><span>Pronombre</span><span>Forma</span><span>Español</span></div>
+      <div class="tg-row"><span class="tg-pro">Hycha</span><span class="tg-forma">Hycha gue</span><span class="tg-esp">Yo soy</span></div>
+      <div class="tg-row"><span class="tg-pro">Mue</span><span class="tg-forma">Mue gue</span><span class="tg-esp">Tú eres</span></div>
+      <div class="tg-row"><span class="tg-pro">Aba</span><span class="tg-forma">Aba gue</span><span class="tg-esp">Él / ella es</span></div>
+      <div class="tg-row"><span class="tg-pro">Zua</span><span class="tg-forma">Chiguene gue</span><span class="tg-esp">Nosotros somos</span></div>
+    </div>
+
+    <div class="card card-pad-sm" style="margin-bottom:20px">
+      <div class="gram-label">Nombre + c + guene = predicación nominal</div>
+      <p class="gram-rule">Cuando <em>gue</em> acompaña a un nombre, ese nombre lleva la partícula <strong>-c</strong>:</p>
+      <div class="gram-ex">
+        <div class="gram-ex-mh"><span style="color:var(--prp-w)">Muyscac</span> <span style="color:var(--pink-w)">zeguene</span>.</div>
+        <div class="gram-ex-es">Yo soy persona. (1ª persona singular)</div>
+      </div>
+      <div class="gram-ex" style="margin-top:8px">
+        <div class="gram-ex-mh"><span style="color:var(--prp-w)">Muyscac</span> <span style="color:var(--pink-w)">chiguene</span> <span style="color:var(--grn-w)">gue</span>.</div>
+        <div class="gram-ex-es">Sí que somos gente. — título de la tesis de Torres Sierra (2025)</div>
+      </div>
+    </div>
+
+    <!-- BUILDER -->
+    <span class="label">Preséntate en Suba Cubun</span>
+    <div class="pb-wrap">
+      <div class="pb-label">Escribe tu nombre</div>
+      <div class="pb-row">
+        <div class="pb-token">Hycha</div>
+        <input class="pb-inp" id="pb-in" type="text" placeholder="tu nombre" maxlength="22" oninput="actualizarPB()">
+        <div class="pb-token">c zeguene.</div>
+      </div>
+      <div class="pb-result" id="pb-res">Hycha ___ c zeguene.</div>
+      <div class="pb-trad" id="pb-trad">Escribe tu nombre arriba →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     QUIZ (sección propia, fondo neutro)
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="section" id="quiz-section" style="min-height:auto; padding:60px 24px 80px">
+  <div class="quiz-card section-inner">
+    <span class="label" style="text-align:center;display:block;margin-bottom:4px">Practica lo aprendido</span>
+    <h2 style="font-family:'Lora',serif;font-size:1.6rem;color:var(--white);text-align:center;margin-bottom:24px;font-weight:600">Quiz · 10 preguntas</h2>
+    <div class="quiz-wrap">
+      <div class="q-progress">
+        <div class="q-dots" id="q-dots"></div>
+        <span class="q-num" id="q-num">1 / 10</span>
+      </div>
+      <div class="q-word" id="q-word"></div>
+      <div class="q-hint" id="q-hint"></div>
+      <div class="q-opts" id="q-opts"></div>
+      <div class="q-fb" id="q-fb"></div>
+      <div class="q-nav">
+        <button class="q-next" id="q-next" onclick="nextQ()">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     LECCIONES
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="section" id="lecciones">
+  <div class="section-inner">
+    <span class="label">Las cuatro lecciones de SubaCubun.com</span>
+    <h2 class="lec-heading">Campos del saber</h2>
+
+    <div class="lec-tabs-row">
+      <button class="lec-tab on" onclick="mostrarLec(0,this)">
+        <span class="lt-ico">🌅</span>
+        <span class="lt-name">Iahaco quyca azonuca</span>
+        <span class="lt-sub">Cosmogonía de Suba</span>
+      </button>
+      <button class="lec-tab" onclick="mostrarLec(1,this)">
+        <span class="lt-ico">🏡</span>
+        <span class="lt-name">Ybas utas uesa</span>
+        <span class="lt-sub">Cuerpo, familia y hogar</span>
+      </button>
+      <button class="lec-tab" onclick="mostrarLec(2,this)">
+        <span class="lt-ico">🌿</span>
+        <span class="lt-name">Tas hizcas fuechysa</span>
+        <span class="lt-sub">Huerta, medicina y cocina</span>
+      </button>
+      <button class="lec-tab" onclick="mostrarLec(3,this)">
+        <span class="lt-ico">🎵</span>
+        <span class="lt-name">Biohotes tys pquazyhosa</span>
+        <span class="lt-sub">Fiesta, música y juegos</span>
+      </button>
+    </div>
+
+    <!-- Panel 0 -->
+    <div class="lec-panel on" id="lp0">
+      <p style="font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:16px;font-style:italic">Toca para revelar la traducción.</p>
+      <div class="vocab-grid">
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Chie</div><div class="vc-fon">/chie/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Sol · cielo · mundo de arriba</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Ie</div><div class="vc-fon">/ie/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Laguna · agua sagrada</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Fubtá</div><div class="vc-fon">/fub·tá/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Cerro · montaña sagrada</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Guaia</div><div class="vc-fon">/gua·ia/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Saludar al territorio</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Muysca</div><div class="vc-fon">/muis·ka/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Persona · gente</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Chuquy</div><div class="vc-fon">/chu·ki/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Gracias</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Chupqua</div><div class="vc-fon">/chup·kua/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Humedal · ventana del encanto</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Cubun</div><div class="vc-fon">/ku·bun/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Lengua · idioma · palabra</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Zocam</div><div class="vc-fon">/zo·kam/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Calendario del territorio</div></div></div>
+      </div>
+      <div class="cons-wrap">
+        <p class="cons-meta">Ordena: "Yo saludo al Sol"</p>
+        <div class="cons-area" id="ca0"></div>
+        <div class="pool" id="cp0"></div>
+        <div class="cons-res" id="cr0"></div>
+        <div class="cons-btns">
+          <button class="btn-check" onclick="check0()">Verificar</button>
+          <button class="btn-clear" onclick="reset0()">Reiniciar</button>
+        </div>
+      </div>
+      <a class="lec-link" href="https://subacubun.com/cosmogonia" target="_blank">Ver lección completa en SubaCubun.com →</a>
+    </div>
+
+    <!-- Panel 1 -->
+    <div class="lec-panel" id="lp1">
+      <div class="vocab-grid">
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Yba</div><div class="vc-fon">/ɨ·ba/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Cuerpo (de ser vivo)</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Zepaba</div><div class="vc-fon">/ze·pa·ba/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Mi padre</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Sahaoa</div><div class="vc-fon">/sa·ha·o·a/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Pareja · esposo/a</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Uaque</div><div class="vc-fon">/ua·ke/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Pariente · compañero/a</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Uesa</div><div class="vc-fon">/ue·sa/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Casa · hogar</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Zibyn</div><div class="vc-fon">/zi·bɨn/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Comunidad</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Cho</div><div class="vc-fon">/cho/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Bueno/a</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Fucha</div><div class="vc-fon">/fu·cha/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Mujer · hembra</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Qhuma</div><div class="vc-fon">/khu·ma/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Grande</div></div></div>
+      </div>
+      <div class="gram-box">
+        <div class="gram-label">Oraciones adjetivales con gue</div>
+        <p class="gram-rule">Estructura: <strong>sustantivo + adjetivo + gue</strong></p>
+        <div class="gram-ex"><div class="gram-ex-mh">Muysca cho gue.</div><div class="gram-ex-es">Es / soy buena persona.</div></div>
+        <div class="gram-ex" style="margin-top:8px"><div class="gram-ex-mh">Uesa qhuma gue.</div><div class="gram-ex-es">La casa es grande.</div></div>
+      </div>
+      <a class="lec-link" href="https://subacubun.com/ybas" target="_blank">Ver lección completa en SubaCubun.com →</a>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="lec-panel" id="lp2">
+      <div class="vocab-grid">
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Subaca</div><div class="vc-fon">/su·ba·ka/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Quinua · alimento sagrado</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Fapqua</div><div class="vc-fon">/fap·kua/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Chicha · bebida ceremonial</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Tas</div><div class="vc-fon">/tas/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Huerta · siembra</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Hizcas</div><div class="vc-fon">/his·kas/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Plantas medicinales</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Curuba</div><div class="vc-fon">/ku·ru·ba/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Curuba — muisquismo vivo en español colombiano</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Fuechysa</div><div class="vc-fon">/fue·chi·sa/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Cocina · preparar alimento</div></div></div>
+      </div>
+      <div class="gram-box">
+        <div class="gram-label">Verbos transitivos — sufijo -squa</div>
+        <p class="gram-rule">Prefijo personal + raíz verbal: <strong>cha- + tasqua → chatásqua</strong> (yo siembro)</p>
+        <div class="gram-ex"><div class="gram-ex-mh">cha + btyzysuca → chabtyzynsuca</div><div class="gram-ex-es">Yo amo.</div></div>
+      </div>
+      <a class="lec-link" href="https://subacubun.com/tas" target="_blank">Ver lección completa en SubaCubun.com →</a>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="lec-panel" id="lp3">
+      <div class="vocab-grid">
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Biohote</div><div class="vc-fon">/bio·ho·te/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Fiesta · celebración ritual</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Nemcatacoa</div><div class="vc-fon">/nem·ka·ta·ko·a/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Deidad del arte y música — representada como zorro</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Iebique</div><div class="vc-fon">/ie·bi·ke/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Ronda de colores</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Zocam Cho</div><div class="vc-fon">/zo·kam cho/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Año Nuevo muysca</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Chune</div><div class="vc-fon">/chu·ne/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Bordón · instrumento</div></div></div>
+        <div class="vc" onclick="flip(this)"><div class="vc-front"><div class="vc-mh">Pquazyhosa</div><div class="vc-fon">/pkua·zi·ho·sa/</div><div class="vc-hint">toca ↓</div></div><div class="vc-back"><div class="vc-es">Juego · actividad lúdica</div></div></div>
+      </div>
+      <!-- FUTURO /biohote/chupqua/6 -->
+      <div class="gram-box">
+        <div class="gram-label">Futuro potencial — subacubun.com/biohote/chupqua/6</div>
+        <p class="gram-rule">Los verbos <strong>-squa</strong> → <strong>-nga</strong> · Los verbos <strong>-suca</strong> → <strong>-nynga</strong></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+          <div class="gram-ex">
+            <div class="gram-ex-mh" style="font-size:.88rem">chatásqua → chatánga</div>
+            <div class="gram-ex-es">yo siembro → yo sembraré</div>
+          </div>
+          <div class="gram-ex">
+            <div class="gram-ex-mh" style="font-size:.88rem">chabtyzynsuca → chabtyzyn<strong>nynga</strong></div>
+            <div class="gram-ex-es">yo amo → yo amaré</div>
+          </div>
+        </div>
+        <div class="gram-ex" style="margin-top:10px">
+          <div class="gram-ex-mh">Hycha nga be.</div>
+          <div class="gram-ex-es">¡Ojalá yo sea! — modo optativo: futuro + <em>be</em></div>
+        </div>
+      </div>
+      <a class="lec-link" href="https://subacubun.com/biohote/chupqua/6" target="_blank">Ver lección completa en SubaCubun.com →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     HISTORIETA
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="section" id="historieta" style="padding-top:80px">
+  <div class="section-inner">
+    <span class="label">Historieta · Chunsín aprende la lengua</span>
+    <h2 style="font-family:'Lora',serif;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:600;color:var(--white);margin-bottom:28px">La historia en mhuysqa</h2>
+
+    <div class="hist-grid">
+      <div class="hist-img-wrap">
+        <img src="historieta.jpg" alt="Historieta Chunsín en mhuysqa de Suba" class="hist-img"
+             onerror="this.parentElement.innerHTML='<div style=\'padding:40px;text-align:center;color:#888;font-size:.85rem\'>📖 Coloca <code>historieta.jpg</code> junto al HTML para ver la historieta original de SubaCubun.</div>'">
+        <p class="hist-img-note">Historieta original de subacubun.com · Comunidad Muysca-Raizal de Suba</p>
+      </div>
+      <div class="hist-glosario">
+        <h3 class="hist-gl-title">Glosario de los diálogos</h3>
+        <div class="gl-item"><span class="gl-mh">Cusmuyca umnangaco</span><span class="gl-es">Voy a soñar</span></div>
+        <div class="gl-item"><span class="gl-mh">Choa mibizine!</span><span class="gl-es">¡Estén bien! (plural)</span></div>
+        <div class="gl-item"><span class="gl-mh">Chogue izone</span><span class="gl-es">Bien estoy / estoy bien</span></div>
+        <div class="gl-item"><span class="gl-mh">Choingue</span><span class="gl-es">Bien (adjetivo)</span></div>
+        <div class="gl-item"><span class="gl-mh">Hata Chain</span><span class="gl-es">Hasta luego</span></div>
+        <div class="gl-item"><span class="gl-mh">Muaz choá mzone</span><span class="gl-es">¿Y tú estás bien?</span></div>
+        <div class="gl-item"><span class="gl-mh">Zehyca Juangue nga chaSubague</span><span class="gl-es">Yo me voy a llamar Juan de Suba</span></div>
+        <div class="gl-item"><span class="gl-mh">Cuysmuyca chinangaco</span><span class="gl-es">Vamos a soñar juntos</span></div>
+        <div class="gl-item"><span class="gl-mh">Cacaxie xiesuquycana achunec anypquasuca</span><span class="gl-es">La abuela sabedora llegó a enseñarles</span></div>
+        <div class="gl-item"><span class="gl-mh">Cacaxie Cusmuyna guatquyca…</span><span class="gl-es">La abuela sabedora les mostró la huerta…</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     CARTOGRAFÍA
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="section" id="cartografia" style="padding-top:80px">
+  <div class="section-inner">
+    <span class="label">Cartografía ancestral — subacubun.com/cosmogonia/uaia/5</span>
+    <h2 style="font-family:'Lora',serif;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:600;color:var(--white);margin-bottom:24px">El territorio de Suba</h2>
+    <div class="mapa-outer">
+      <div class="mapa-header">
+        <div class="mapa-ttl">CARTOGRAFÍA <span>ANCESTRAL</span> DEL TERRITORIO DE SUBA</div>
+      </div>
+      <div class="mapa-svg-box">
+        <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4DCFE0"/>
+              <stop offset="60%" stop-color="#7EC878"/>
+            </linearGradient>
+            <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2A7A2A"/>
+              <stop offset="100%" stop-color="#1B4C1B"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="320" fill="url(#skG)"/>
+          <!-- sol -->
+          <circle cx="720" cy="60" r="44" fill="#F0C030" opacity=".9"/>
+          <circle cx="720" cy="60" r="60" fill="#F0C030" opacity=".2"/>
+          <!-- onda dorada -->
+          <path d="M0,70 C120,30 240,110 360,70 C480,30 600,110 800,60 L800,120 L0,120Z" fill="#D4920A" opacity=".55"/>
+          <!-- cerros fondo -->
+          <path d="M0,180 C100,130 200,165 320,150 C440,135 540,110 660,145 C720,162 760,158 800,150 L800,320 L0,320Z" fill="url(#hillG)" opacity=".9"/>
+          <!-- tierra media -->
+          <path d="M0,220 C80,196 200,210 340,205 C480,200 600,192 740,208 C770,212 788,215 800,213 L800,320 L0,320Z" fill="#48A848"/>
+          <!-- tierra frontal -->
+          <path d="M0,268 C120,252 280,260 440,256 C600,252 720,262 800,255 L800,320 L0,320Z" fill="#84CC84"/>
+          <!-- río -->
+          <path d="M60,220 C140,228 220,218 320,224 C400,229 480,222 580,228 C640,231 720,226 800,222" stroke="#4DCFE0" stroke-width="8" fill="none" opacity=".75"/>
+          <!-- humedales -->
+          <ellipse cx="220" cy="238" rx="50" ry="18" fill="#4DCFE0" opacity=".55"/>
+          <ellipse cx="560" cy="235" rx="38" ry="14" fill="#4DCFE0" opacity=".45"/>
+          <!-- espirales muysca -->
+          <text x="310" y="52" font-size="32" fill="rgba(255,255,255,.35)">🌀</text>
+          <text x="500" y="48" font-size="32" fill="rgba(255,255,255,.35)">🌀</text>
+          <!-- aves -->
+          <text x="380" y="100" font-size="20">🦅</text>
+          <!-- puntos sagrados -->
+          <circle cx="100" cy="230" r="13" fill="white" opacity=".85"/>
+          <circle cx="240" cy="220" r="13" fill="white" opacity=".85"/>
+          <circle cx="380" cy="215" r="13" fill="white" opacity=".85"/>
+          <circle cx="520" cy="222" r="13" fill="white" opacity=".85"/>
+          <circle cx="660" cy="228" r="13" fill="white" opacity=".85"/>
+          <!-- etiquetas -->
+          <text x="68" y="255" font-size="10" fill="white" font-family="Nunito,sans-serif" font-weight="bold">GATA</text>
+          <text x="640" y="255" font-size="10" fill="white" font-family="Nunito,sans-serif" font-weight="bold">XIE</text>
+          <text x="355" y="300" font-size="10" fill="white" font-family="Nunito,sans-serif" font-weight="bold">HISCHA</text>
+          <!-- tunjos -->
+          <text x="60" y="305" font-size="24">🏺</text>
+          <text x="375" y="308" font-size="24">🏺</text>
+          <text x="700" y="305" font-size="24">🏺</text>
+        </svg>
+      </div>
+      <div class="mapa-places" id="mapa-places"></div>
+      <div class="mapa-detail" id="mapa-detail">
+        <div class="md-title" id="md-t"></div>
+        <div class="md-desc" id="md-d"></div>
+        <div class="md-word" id="md-w"></div>
+      </div>
+      <div style="padding:0 20px 20px;text-align:center">
+        <a class="lec-link" href="https://subacubun.com/cosmogonia/uaia/5" target="_blank" style="display:inline-flex">
+          Ver cartografía interactiva completa →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     RECURSOS
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="section" id="recursos" style="min-height:auto;padding:80px 24px">
+  <div class="section-inner">
+    <span class="label">Fuentes · Literatura oficial</span>
+    <h2 style="font-family:'Lora',serif;font-size:clamp(1.4rem,4vw,2rem);font-weight:600;color:var(--white);margin-bottom:28px">Dónde seguir aprendiendo</h2>
+    <div class="rec-grid">
+      <a class="rec-card" href="https://repositorio.unal.edu.co/handle/unal/88748" target="_blank">
+        <span class="rc-tag">📄 Tesis · PDF libre · UNAL 2025</span>
+        <span class="rc-name">Torres Sierra — Suba Cubun quihichan emzac chimisqua</span>
+        <span class="rc-desc">Tesis de Maestría en Lingüística que co-creó subacubun.com. Gramática completa, historia, pronombres, verbos y las 4 lecciones.</span>
+      </a>
+      <a class="rec-card" href="https://subacubun.com" target="_blank">
+        <span class="rc-tag">🌐 Hipermedia · Audios · Videos · Juegos</span>
+        <span class="rc-name">SubaCubun.com — la plataforma original</span>
+        <span class="rc-desc">Audios, podcasts, historietas, canciones, cartografía interactiva y juegos. El trabajo completo de la comunidad muysca-raizal de Suba.</span>
+      </a>
+      <a class="rec-card" href="https://muysca.cubun.org" target="_blank">
+        <span class="rc-tag">📖 Diccionario académico · +3700 entradas</span>
+        <span class="rc-name">Muysca.cubun.org — Diego F. Gómez</span>
+        <span class="rc-desc">Corpus lematizado de la lengua muysca. Busca cualquier palabra, raíz verbal o morfema con fuentes coloniales del siglo XVII.</span>
+      </a>
+      <a class="rec-card" href="https://repositorio.biblored.gov.co" target="_blank">
+        <span class="rc-tag">📚 BibloRed Bogotá · Acceso libre</span>
+        <span class="rc-name">Cubun chunsoc aguequa — Palabras vivas (2024)</span>
+        <span class="rc-desc">Libro de palabras vivas de los abuelos muysca de Suba. Compilado por Torres Sierra y el Cabildo Indígena Muisca de Suba.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">🌀 Muyscac chiguene gue — Sí que somos gente</div>
+  <p class="footer-body">
+    Página complementaria basada en el trabajo de la <strong>Comunidad Indígena Muisca de Suba</strong> y la investigación de <strong>Nicolle Juliana Torres Sierra</strong> (UNAL, 2025).<br>
+    El contenido original — imágenes, audios, animaciones e historietas — pertenece a <a href="https://subacubun.com" target="_blank">subacubun.com</a>.<br>
+    <span style="opacity:.6;font-size:.76rem">Ilustraciones: Camila Yopasá · Música: Alejandro Durán · Pedagogía: Juan Daniel Londoño · Lingüística: Brenn Romero, Diego F. Gómez · Cabildo Indígena Muisca de Suba · UNAL</span>
+  </p>
+</footer>
+
+</div><!-- /scroll -->
+
+<script>
+/* ─── PARALLAX CANVAS ─── */
+const cv = document.getElementById('c');
+const cx2 = cv.getContext('2d');
+let W, H;
+function rsz(){
+  W = cv.width  = window.innerWidth;
+  H = cv.height = window.innerHeight;
+}
+rsz(); window.addEventListener('resize', rsz);
+
+// stars
+const stars = Array.from({length:140}, () => ({
+  x: Math.random(), y: Math.random() * .55,
+  r: Math.random() * 1.6 + .3,
+  sp: Math.random() * .008 + .003,
+  ph: Math.random() * Math.PI * 2
+}));
+
+// scroll-based parallax offset
+let sy = 0;
+window.addEventListener('scroll', () => { sy = window.scrollY; });
+
+let frame = 0;
+function draw(){
+  frame++;
+  cx2.clearRect(0,0,W,H);
+
+  // sky gradient — shifts slightly with scroll
+  const yOff = sy * .12;
+  const grd = cx2.createLinearGradient(0, 0, 0, H);
+  const prog = Math.min(sy / (document.body.scrollHeight - H), 1);
+  // dawn to dusk as you scroll
+  const r1 = Math.round(11 + prog * 30);
+  const g1 = Math.round(31 + prog * 40);
+  const b1 = Math.round(74 - prog * 20);
+  const r2 = Math.round(46 + prog * 80);
+  const g2 = Math.round(107 + prog * 50);
+  const b2 = Math.round(168 - prog * 50);
+  grd.addColorStop(0, `rgb(${r1},${g1},${b1})`);
+  grd.addColorStop(.5, `rgb(${r2},${g2},${b2})`);
+  grd.addColorStop(1, `rgb(${Math.round(46+prog*60)},${Math.round(150+prog*30)},${Math.round(90+prog*10)})`);
+  cx2.fillStyle = grd;
+  cx2.fillRect(0, 0, W, H);
+
+  // stars (only visible near top)
+  const starAlpha = Math.max(0, 1 - sy / 400);
+  if(starAlpha > 0){
+    stars.forEach(s => {
+      const flicker = .3 + .6 * (.5 + .5 * Math.sin(frame * s.sp + s.ph));
+      cx2.beginPath();
+      cx2.arc(s.x * W, s.y * H, s.r, 0, Math.PI*2);
+      cx2.fillStyle = `rgba(255,255,255,${flicker * starAlpha})`;
+      cx2.fill();
+    });
+  }
+
+  // golden wave
+  const waveY = H * .42 - yOff * .4;
+  cx2.beginPath();
+  cx2.moveTo(0, waveY);
+  for(let x=0; x<=W; x+=4){
+    const y = waveY + Math.sin(x/W*Math.PI*2.5 + frame*.008) * H*.06
+                     + Math.sin(x/W*Math.PI*4 + frame*.012) * H*.025;
+    cx2.lineTo(x, y);
+  }
+  cx2.lineTo(W, H); cx2.lineTo(0, H); cx2.closePath();
+  cx2.fillStyle = `rgba(212,146,10,${.35 - prog * .1})`;
+  cx2.fill();
+
+  // hill layers
+  const hills = [
+    { yBase: .72, amp: .07, spd: .005, dark: `rgba(27,76,27,${.9-prog*.1})`, off: 0 },
+    { yBase: .80, amp: .05, spd: .007, dark: `rgba(42,122,42,${.85})`, off: 1.5 },
+    { yBase: .88, amp: .03, spd: .010, dark: `rgba(72,168,72,${.9})`, off: 3 },
+  ];
+  hills.forEach(h => {
+    cx2.beginPath();
+    cx2.moveTo(0, H);
+    for(let x=0; x<=W; x+=4){
+      const base = H * (h.yBase - yOff * .0004);
+      const y = base + Math.sin(x/W*Math.PI*3 + frame*h.spd + h.off) * H*h.amp;
+      cx2.lineTo(x, y);
+    }
+    cx2.lineTo(W,H); cx2.lineTo(0,H); cx2.closePath();
+    cx2.fillStyle = h.dark;
+    cx2.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ─── NAV ACTIVE ─── */
+const sects = ['mundos','lengua','lecciones','historieta','recursos'];
+window.addEventListener('scroll', () => {
+  const mid = window.scrollY + window.innerHeight * .4;
+  sects.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const a = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if(!a) return;
+    a.classList.toggle('active', el.offsetTop <= mid && el.offsetTop + el.offsetHeight > mid);
+  });
+});
+
+function go(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+/* ─── SLIDER ─── */
+let si = 0;
+const slInner = document.getElementById('sl-inner');
+const slides  = slInner.querySelectorAll('.slide');
+const dotsC   = document.getElementById('sl-dots');
+slides.forEach((_,i) => {
+  const d = document.createElement('div');
+  d.className = 'sl-dot' + (i===0?' on':'');
+  d.onclick = () => goSlide(i);
+  dotsC.appendChild(d);
+});
+function goSlide(n){
+  si = Math.max(0, Math.min(slides.length-1, n));
+  slInner.style.transform = `translateX(-${si*100}%)`;
+  dotsC.querySelectorAll('.sl-dot').forEach((d,i)=>d.classList.toggle('on',i===si));
+}
+function mv(d){ goSlide(si+d); }
+
+/* ─── PRESENTACIÓN ─── */
+function actualizarPB(){
+  const n = document.getElementById('pb-in').value.trim();
+  document.getElementById('pb-res').textContent = n ? `Hycha ${n}c zeguene.` : 'Hycha ___ c zeguene.';
+  document.getElementById('pb-trad').textContent = n ? `Yo soy ${n}.` : 'Escribe tu nombre →';
+}
+
+/* ─── QUIZ ─── */
+const Qs = [
+  {p:'Hycha',h:'¿Qué pronombre es?',o:['yo','tú','él/ella','nosotros'],ok:0},
+  {p:'Guaia chie!',h:'¿Qué significa?',o:['Saludo a la laguna','Saludo al Sol','Gracias','Bienvenido'],ok:1},
+  {p:'Choc mihuquy!',h:'¿Qué significa?',o:['Gracias','Saludo al cerro','¡Bienvenido/a!','Adiós'],ok:2},
+  {p:'Mue',h:'¿Qué pronombre es?',o:['yo','tú / usted','nosotros','ellos'],ok:1},
+  {p:'Chuquy!',h:'¿Qué significa?',o:['Bienvenido','Saludo','Gracias','Hasta luego'],ok:2},
+  {p:'Zua',h:'¿Qué pronombre es?',o:['ellos/as','ustedes','nosotros/as','yo'],ok:2},
+  {p:'Ie',h:'¿Qué significa?',o:['cerro','fuego','sol','laguna sagrada'],ok:3},
+  {p:'Muysca',h:'¿Qué significa?',o:['casa','laguna','persona / gente','cerro'],ok:2},
+  {p:'-nga',h:'¿Para qué sirve?',o:['plural','pasado','futuro verbal','negación'],ok:2},
+  {p:'Muyscac chiguene gue',h:'¿Qué significa?',o:['Somos laguna','Sí que somos gente','Yo soy persona','Somos cerro'],ok:1},
+];
+let qi=0, resp=[];
+function renderQ(){
+  const q=Qs[qi];
+  document.getElementById('q-word').textContent=q.p;
+  document.getElementById('q-hint').textContent=q.h;
+  document.getElementById('q-fb').textContent='';
+  document.getElementById('q-next').classList.remove('on');
+  document.getElementById('q-num').textContent=(qi+1)+'/'+Qs.length;
+  const oc=document.getElementById('q-opts'); oc.innerHTML='';
+  q.o.forEach((op,i)=>{
+    const b=document.createElement('button');
+    b.className='q-opt'; b.textContent=op;
+    b.onclick=()=>ansQ(i,b); oc.appendChild(b);
+  });
+  renderDots();
+}
+function ansQ(s,btn){
+  const q=Qs[qi];
+  document.querySelectorAll('.q-opt').forEach(b=>b.disabled=true);
+  const ok=s===q.ok; resp[qi]=ok;
+  document.querySelectorAll('.q-opt')[q.ok].classList.add('ok');
+  if(!ok) btn.classList.add('bad');
+  const fb=document.getElementById('q-fb');
+  fb.textContent = ok?'✓ ¡Correcto! Chuquy 🌞':'✗ Era: "'+q.o[q.ok]+'"';
+  fb.style.color  = ok?'#059669':'#DC2626';
+  document.getElementById('q-next').classList.add('on');
+  renderDots();
+  // progreso
+  words = Math.min(10, words+1);
+  document.getElementById('nprog').textContent = words+' palabras';
+}
+function nextQ(){
+  if(qi<Qs.length-1){ qi++; renderQ(); }
+  else {
+    const c=resp.filter(r=>r).length;
+    document.getElementById('q-word').style.fontSize='2.6rem';
+    document.getElementById('q-word').textContent=c+'/'+Qs.length;
+    document.getElementById('q-hint').textContent=c>=8?'¡Excelente! La lengua ya vive en ti 🌞':c>=5?'Buen camino, sigue 🌿':'Cada palabra es un paso 💧';
+    document.getElementById('q-opts').innerHTML='';
+    document.getElementById('q-fb').textContent='';
+    const n=document.getElementById('q-next'); n.textContent='Reiniciar';n.classList.add('on');
+    n.onclick=()=>{qi=0;resp=[];document.getElementById('q-word').style.fontSize='';n.textContent='Siguiente →';n.onclick=nextQ;renderQ();};
+    renderDots();
+  }
+}
+function renderDots(){
+  const dc=document.getElementById('q-dots'); dc.innerHTML='';
+  Qs.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='q-dot'+(i===qi?' now':resp[i]===true?' ok':resp[i]===false?' bad':'');
+    dc.appendChild(d);
+  });
+}
+let words=0; renderQ();
+
+/* ─── FLIP VOCAB ─── */
+function flip(el){ el.classList.toggle('flip'); }
+
+/* ─── LECCIONES ─── */
+function mostrarLec(i,btn){
+  document.querySelectorAll('.lec-panel').forEach((p,j)=>p.classList.toggle('on',j===i));
+  document.querySelectorAll('.lec-tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+/* ─── CONSTRUCTOR ─── */
+const FC=[
+  {t:'Hycha',id:'h',ok:0},{t:'guaia',id:'g',ok:1},{t:'chie',id:'c',ok:2},
+  {t:'mue',id:'m'},{t:'ie',id:'i'},{t:'chuquy',id:'cu'}
+];
+const ORDER=['h','g','c'];
+let or=[];
+function rpArea(){
+  const a=document.getElementById('ca0'); a.innerHTML='';
+  if(!or.length){a.innerHTML='<span class="cons-ph">Toca las palabras de abajo…</span>';return;}
+  or.forEach(id=>{
+    const f=FC.find(x=>x.id===id);
+    const el=document.createElement('div');
+    el.className='cons-token'; el.textContent=f.t;
+    el.onclick=()=>{or=or.filter(x=>x!==id);document.getElementById('cr0').textContent='';rpArea();rpPool();};
+    a.appendChild(el);
+  });
+}
+function rpPool(){
+  const p=document.getElementById('cp0'); p.innerHTML='';
+  FC.forEach(f=>{
+    const el=document.createElement('div');
+    el.className='pool-token'+(or.includes(f.id)?' used':'');
+    el.textContent=f.t;
+    el.onclick=()=>{if(or.includes(f.id))return;or.push(f.id);document.getElementById('cr0').textContent='';rpArea();rpPool();};
+    p.appendChild(el);
+  });
+}
+function check0(){
+  const r=document.getElementById('cr0');
+  if(!or.length){r.textContent='Agrega palabras primero.';r.style.color='#888';return;}
+  const ok=JSON.stringify(or)===JSON.stringify(ORDER);
+  r.textContent=ok?'✓ ¡Correcto! "Hycha guaia chie" = Yo saludo al Sol 🌞':'✗ No es correcto. Pista: sujeto → verbo → elemento sagrado';
+  r.style.color=ok?'#059669':'#DC2626';
+}
+function reset0(){or=[];document.getElementById('cr0').textContent='';rpArea();rpPool();}
+rpPool(); rpArea();
+
+/* ─── CARTOGRAFÍA ─── */
+const lugares=[
+  {n:'Ie — Humedal Conejera',t:'Humedal sagrado',d:'Chupqua (ventana del encanto). El Humedal de la Conejera es uno de los espacios más sagrados del territorio muysca de Suba.',w:'Guaia ie!'},
+  {n:'Fubtá — Cerro de Suba',t:'Cerro tutelar',d:'Los cerros son hogares de los mofanes (seres tutelares). El Cerro de Suba custodia la memoria ancestral del pueblo.',w:'Guaia fubtá!'},
+  {n:'Bacatá — Bogotá',t:'Territorio ancestral',d:'Bacatá significa "cercado fuera de la labranza". El nombre Bogotá viene directamente del muysc cubun.',w:'Bacatá gue.'},
+  {n:'Tuna — Suba Rincón',t:'Asentamiento raizal',d:'Territorio raizal de Tuna. Familias muysca-raizales viven aquí desde hace más de 2000 años.',w:'Tuna gue.'},
+  {n:'Chupqua — Tibabuyes',t:'Humedal',d:'Humedal Juan Amarillo. Espacio de ritual de la Niña Huitaca. Uno de los humedales más grandes de Bogotá.',w:'Guaia chupqua!'},
+  {n:'Gata — Camino del agua',t:'Sitio sagrado',d:'Punto cardinal y camino del agua en la cartografía ancestral de Suba. Conecta los mundos a través del territorio.',w:'Gata gue.'},
+];
+const mg=document.getElementById('mapa-places');
+lugares.forEach(l=>{
+  const b=document.createElement('button');
+  b.className='place-btn';
+  b.innerHTML=`<span class="pb-name">${l.n}</span><span class="pb-type">${l.t}</span>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.place-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('md-t').textContent=l.n;
+    document.getElementById('md-d').textContent=l.d;
+    document.getElementById('md-w').textContent=l.w;
+    document.getElementById('mapa-detail').classList.add('on');
+  };
+  mg.appendChild(b);
+});
+</script>
+</body>
+</html>
